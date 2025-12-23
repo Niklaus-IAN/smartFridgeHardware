@@ -1,0 +1,6 @@
+# Wokwi Library List for Firebase Version
+# See https://docs.wokwi.com/guides/libraries
+
+DHT sensor library
+Adafruit Unified Sensor
+ArduinoJson

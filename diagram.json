@@ -1,0 +1,105 @@
+{
+    "version": 1,
+    "author": "Smart Fridge IoT",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "wokwi-esp32-devkit-v1",
+            "id": "esp",
+            "top": 0,
+            "left": 0,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-dht22",
+            "id": "dht",
+            "top": -67.2,
+            "left": 105.6,
+            "attrs": {
+                "temperature": "25",
+                "humidity": "50"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led1",
+            "top": -124.8,
+            "left": -86.4,
+            "attrs": {
+                "color": "red"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": -48,
+            "left": -105.6,
+            "attrs": {
+                "value": "220"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "esp:TX0",
+            "$serialMonitor:RX",
+            "",
+            []
+        ],
+        [
+            "esp:RX0",
+            "$serialMonitor:TX",
+            "",
+            []
+        ],
+        [
+            "dht:VCC",
+            "esp:3V3",
+            "red",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "dht:GND",
+            "esp:GND.1",
+            "black",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "dht:SDA",
+            "esp:D4",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "led1:A",
+            "r1:1",
+            "green",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "r1:2",
+            "esp:D5",
+            "green",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "led1:C",
+            "esp:GND.2",
+            "black",
+            [
+                "v0"
+            ]
+        ]
+    ],
+    "dependencies": {}
+}
